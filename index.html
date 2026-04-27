@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>LORD BOT PREMIUM | Sistema Profissional de Sinais</title>
+<!-- Preconnect para otimização -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<!-- Font Awesome para ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #03050B;
+    color: #E8EDF2;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    /* Previne seleção global em toda a página (proteção extra) */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid rgba(0, 255, 170, 0.2);
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFFFFF, #00FFAA);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .logo span {
+    font-size: 1.4rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: #B0C4DE;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 0.95rem;
+  }
+  .nav-links a:hover {
+    color: #00FFAA;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  .badge {
+    background: rgba(0, 255, 170, 0.12);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #00FFAA;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,255,170,0.3);
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .hero-gradient {
+    background: linear-gradient(135deg, #FFF, #00FFAA);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 32px;
+    border-radius: 48px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+    font-size: 1rem;
+  }
+  .btn-primary {
+    background: #00FFAA;
+    color: #03050B;
+    box-shadow: 0 8px 20px rgba(0,255,170,0.2);
+  }
+  .btn-primary:hover {
+    background: #00E095;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: rgba(0,136,204,0.9);
+    color: white;
+  }
+  .btn-secondary:hover {
+    background: #0099dd;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid #00FFAA;
+    color: #00FFAA;
+  }
+  .btn-outline:hover {
+    background: rgba(0,255,170,0.1);
+  }
+  .btn-admin {
+    background: #7C3AED;
+    color: white;
+  }
+  .btn-admin:hover {
+    background: #6D28D9;
+    transform: translateY(-2px);
+  }
+  .btn-danger {
+    background: #DC2626;
+    color: white;
+  }
+  .btn-danger:hover {
+    background: #B91C1C;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+  .section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 48px;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title:after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #00FFAA;
+    border-radius: 4px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+  .bot-card {
+    background: #0E1424;
+    border-radius: 32px;
+    padding: 28px;
+    border: 1px solid rgba(0,255,170,0.15);
+    transition: all 0.3s;
+  }
+  .bot-card:hover {
+    border-color: #00FFAA;
+    transform: translateY(-6px);
+  }
+  .bot-icon {
+    font-size: 2.8rem;
+    color: #00FFAA;
+    margin-bottom: 20px;
+  }
+  .price-box {
+    background: linear-gradient(145deg, #0B1120, #070C18);
+    border-radius: 40px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid rgba(0,255,170,0.3);
+    max-width: 550px;
+    margin: 0 auto;
+  }
+  .price-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #00FFAA;
+  }
+  .legal-card {
+    background: #0A0F1C;
+    border-radius: 32px;
+    padding: 32px;
+    border-left: 5px solid #00FFAA;
+  }
+  .legal-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .legal-list li {
+    margin-bottom: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .legal-list i {
+    color: #00FFAA;
+    margin-top: 4px;
+  }
+  footer {
+    background: #020408;
+    padding: 48px 0 32px;
+    border-top: 1px solid rgba(0,255,170,0.15);
+    text-align: center;
+  }
+  .refund-badge {
+    background: #1F2A3E;
+    border-radius: 60px;
+    padding: 10px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    margin-top: 20px;
+  }
+  .pix-highlight {
+    background: rgba(0, 255, 170, 0.08);
+    border-radius: 36px;
+    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    margin-top: 16px;
+    border: 1px dashed #00FFAA;
+  }
+
+  /* Área Admin - Modal e painel */
+  .admin-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .admin-modal.active {
+    display: flex;
+  }
+  .admin-panel {
+    background: #0E1424;
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid #00FFAA;
+    position: relative;
+  }
+  .admin-panel h2 {
+    color: #00FFAA;
+    margin-bottom: 20px;
+  }
+  .admin-panel input, .admin-panel textarea, .admin-panel select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 10px 0;
+    background: #1A1F2E;
+    border: 1px solid #2A3342;
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+  }
+  .admin-panel button {
+    margin-top: 10px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 24px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .close-modal {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #FF5555;
+  }
+  .recibo-lista {
+    margin-top: 30px;
+    border-top: 1px solid #2A3342;
+    padding-top: 20px;
+  }
+  .recibo-item {
+    background: #1A1F2E;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    position: relative;
+  }
+  .recibo-item strong {
+    color: #00FFAA;
+  }
+  .btn-pequeno {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    background: #7C3AED;
+    margin-left: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn-apagar {
+    background: #DC2626;
+    margin-left: 8px;
+  }
+  .btn-apagar:hover {
+    background: #B91C1C;
+  }
+  .admin-login-area {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .login-input {
+    width: 200px;
+    display: inline-block;
+    margin: 0 10px;
+  }
+  .watermark-protect {
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 20px;
+    opacity: 0.5;
+    user-select: none;
+  }
+  /* Selo de proteção visual */
+  .anti-copy-seal {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.6rem;
+    color: #00FFAA;
+    opacity: 0.3;
+    z-index: 999;
+    pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    .navbar { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 2.2rem; }
+    .section-title { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="navbar">
+    <div class="logo">👑 LORD BOT <span>PREMIUM</span></div>
+    <div class="nav-links">
+      <a href="#home">Início</a>
+      <a href="#bots">Bots</a>
+      <a href="#planos">Acesso VIP</a>
+      <a href="#politica">Política Legal</a>
+      <a href="#garantia">Garantia</a>
+      <a href="#" id="openAdminBtn" style="color:#7C3AED;"><i class="fas fa-user-shield"></i> Admin</a>
+    </div>
+  </header>
+</div>
+
+<main>
+  <div id="home" class="hero">
+    <div class="container">
+      <div class="badge"><i class="fas fa-chart-line"></i> +87% de assertividade em backtest</div>
+      <h1>Sistema profissional de sinais <span class="hero-gradient">high-tech</span></h1>
+      <p>Estratégias para Mercado Cripto & Deriv OTC. Precisão algorítmica. Sem promessas milagrosas, apenas dados e consistência.</p>
+      <div class="btn-group">
+        <a href="https://t.me/Lordbotoficial" target="_blank" class="btn btn-primary"><i class="fab fa-telegram"></i> ASSINAR R$25/mês</a>
+        <a href="https://t.me/lordbotpremio" target="_blank" class="btn btn-secondary"><i class="fab fa-telegram"></i> GRUPO GRATUITO</a>
+      </div>
+      <div class="refund-badge">
+        <i class="fas fa-clock"></i> Direito de arrependimento: 7 dias para reembolso integral (Lei do Consumidor)
+      </div>
+      <div class="pix-highlight">
+        <i class="fas fa-qrcode"></i> Pagamento via PIX mensal | Recorrência segura | Cancele quando quiser
+      </div>
+    </div>
+  </div>
+
+  <section id="bots">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-microchip"></i> Bots proprietários</h2>
+      <div class="grid-2">
+        <div class="bot-card">
+          <div class="bot-icon"><i class="fas fa-chart-simple"></i></div>
+          <h3>🚀 Lord Signal – Mercado & Cripto</h3>
+          <p>Sinais baseados em análise de volatilidade. <strong>Operação manual</strong>.</p>
+          <div style="margin-top: 20px;"><a href="https://lordbot-sb92.onrender.com/" target="_blank" class="btn btn-outline" style="padding: 8px 20px;">Acessar painel <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="bot-card">
+          <div class="bot-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>⚡ Lord Deriv OTC Engine</h3>
+          <p>Estratégias para Deriv OTC com sinais claros de entrada e stop.</p>
+          <div style="margin-top: 20px;"><a href="https://lordbotderiv.onrender.com/" target="_blank" class="btn btn-outline" style="padding: 8px 20px;">Acessar engine <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <p style="margin-top: 30px; font-size: 0.85rem; background: #0a0f1c; padding: 12px 20px; border-radius: 50px; text-align: center;"><i class="fas fa-gavel"></i> <strong>Aviso anti-plágio:</strong> Cópia, engenharia reversa ou redistribuição não autorizada constitui violação de direitos autorais (Lei 9.610/98). Este código possui proteção legal e monitoramento.</p>
+    </div>
+  </section>
+
+  <section id="planos" style="background: radial-gradient(circle at 10% 20%, #070C18, #03050B);">
+    <div class="container">
+      <h2 class="section-title">💰 Plano VIP Completo</h2>
+      <div class="price-box">
+        <i class="fas fa-crown" style="font-size: 2.5rem; color:#FFD966;"></i>
+        <h3 style="margin: 20px 0 10px;">Acesso Ilimitado</h3>
+        <p>2 bots + sinais diários + suporte prioritário</p>
+        <div class="price-number">R$25</div>
+        <p style="margin-bottom: 8px;"><strong>por mês</strong> (renovação automática)</p>
+        <div style="background: #0F1A2A; border-radius: 48px; padding: 12px 20px; margin: 20px auto; display: inline-block;">
+          <i class="fab fa-pix"></i> <strong>Pagamento mensal via PIX</strong>
+        </div>
+        <a href="https://t.me/Lordbotoficial" target="_blank" class="btn btn-primary" style="background:#00E5A0; color:#000;"><i class="fab fa-telegram"></i> ASSINAR COM PIX</a>
+        <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(0,255,170,0.2);">
+          <p><i class="fas fa-undo-alt"></i> <strong>Reembolso garantido em até 7 dias</strong> – CDC Art. 49</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="politica">
+    <div class="container">
+      <h2 class="section-title">📜 Termos legais</h2>
+      <div class="legal-card">
+        <h3><i class="fas fa-balance-scale"></i> Aviso de não recomendação financeira</h3>
+        <ul class="legal-list">
+          <li><i class="fas fa-circle-exclamation"></i> <strong>NÃO É RECOMENDAÇÃO DE INVESTIMENTO</strong> – O usuário assume total responsabilidade.</li>
+          <li><i class="fas fa-user-check"></i> <strong>RESPONSABILIDADE EXCLUSIVA DO TRADER</strong> – Não garantimos lucros.</li>
+          <li><i class="fas fa-hand"></i> <strong>OPERAÇÃO MANUAL</strong> – O sistema apenas envia sinais.</li>
+        </ul>
+      </div>
+      <div class="legal-card" style="margin-top: 28px; border-left-color: #FF4444;">
+        <h3><i class="fas fa-copyright"></i> Proteção anti-plágio</h3>
+        <ul class="legal-list">
+          <li><i class="fas fa-gavel"></i> Código e interface protegidos por Lei 9.610/1998.</li>
+          <li><i class="fas fa-file-signature"></i> Proibida cópia total/parcial – ação judicial imediata com pedido de indenização.</li>
+          <li><i class="fas fa-fingerprint"></i> Este software possui rastreamento digital. Qualquer uso não autorizado será identificado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="garantia">
+    <div class="container">
+      <h2 class="section-title">🔒 7 dias de reembolso</h2>
+      <div style="background: #0B1122; border-radius: 40px; padding: 30px;">
+        <p><strong>Art. 49 do CDC:</strong> Você tem até 7 dias corridos para solicitar reembolso integral. Basta chamar no Telegram oficial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">📡 Atualizações</h2>
+      <div class="grid-2">
+        <div class="bot-card"><i class="fas fa-chart-line"></i><h3>Versão 3.0</h3><p>Precisão aprimorada.</p></div>
+        <div class="bot-card"><i class="fas fa-shield-virus"></i><h3>Anti-Plágio</h3><p>Monitoramento ativo 24/7.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">LORD BOT PREMIUM</div>
+    <p>Pagamento via PIX mensal | Reembolso garantido em 7 dias | © 2026 Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- MODAL ADMIN - ÁREA PARA EMITIR E APAGAR RECIBOS -->
+<div id="adminModal" class="admin-modal">
+  <div class="admin-panel">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <h2><i class="fas fa-user-shield"></i> Área Administrativa</h2>
+    <div id="adminLoginArea" class="admin-login-area">
+      <p>Autenticação necessária</p>
+      <input type="password" id="adminPass" placeholder="Senha de administrador" class="login-input">
+      <button onclick="verificarAdmin()" class="btn-admin">Entrar</button>
+      <p style="font-size:0.7rem; margin-top:8px;"><i class="fas fa-lock"></i> Apenas o administrador pode emitir e apagar recibos</p>
+    </div>
+    <div id="adminContent" style="display: none;">
+      <h3><i class="fas fa-receipt"></i> Emitir recibo de pagamento</h3>
+      <input type="text" id="clienteNome" placeholder="Nome completo do cliente">
+      <input type="email" id="clienteEmail" placeholder="E-mail do cliente">
+      <input type="text" id="clienteTelegram" placeholder="@usuario Telegram">
+      <input type="text" id="valorPago" placeholder="Valor (ex: R$25,00)" value="R$25,00">
+      <input type="text" id="idPagamento" placeholder="ID/Protocolo do pagamento (opcional)">
+      <textarea id="obsRecibo" placeholder="Observações (opcional)" rows="2"></textarea>
+      <button onclick="emitirRecibo()" class="btn-primary" style="background:#00FFAA; color:#000;"><i class="fas fa-file-invoice"></i> Emitir Recibo</button>
+      
+      <div class="recibo-lista">
+        <h3><i class="fas fa-history"></i> Recibos emitidos <span style="font-size:0.7rem;">(clique em 🗑️ para apagar)</span></h3>
+        <div id="listaRecibos"></div>
+        <button onclick="baixarRecibosJson()" class="btn-outline" style="margin-top:10px; padding:6px 12px;"><i class="fas fa-download"></i> Exportar recibos (JSON)</button>
+        <button onclick="apagarTodosRecibos()" class="btn-danger" style="margin-top:10px; margin-left:10px; padding:6px 12px;"><i class="fas fa-trash-alt"></i> Apagar TODOS os recibos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="anti-copy-seal">
+  <i class="fas fa-shield-alt"></i> PROTECTED BY LORD SECURITY v3.0
+</div>
+
+<script>
+  // ========== PROTEÇÃO AVANÇADA ANTI-CÓPIA ==========
+  (function() {
+    // 1. Bloquear teclas de desenvolvedor e atalhos de cópia
+    document.addEventListener('keydown', function(e) {
+      // Bloquear F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+C, Ctrl+V, Ctrl+X
+      if (e.key === 'F12' || 
+          (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+          (e.ctrlKey && e.key === 'u') ||
+          (e.ctrlKey && e.key === 'c') ||
+          (e.ctrlKey && e.key === 'v') ||
+          (e.ctrlKey && e.key === 'x')) {
+        e.preventDefault();
+        alert("❌ Ação bloqueada! Este conteúdo é protegido por direitos autorais (Lei 9.610/98).");
+        return false;
+      }
+    });
+    
+    // 2. Bloquear clique direito em todo o documento (proteção reforçada)
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      alert("❌ Conteúdo protegido por direitos autorais. Cópia não autorizada sujeita a medidas legais.");
+      return false;
+    });
+    
+    // 3. Impedir seleção de texto em toda a página (já feito via CSS, mas reforço)
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+    
+    // 4. Impedir arrastar imagens e elementos
+    document.querySelectorAll('img, .bot-card, .legal-card').forEach(el => {
+      el.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+        return false;
+      });
+    });
+    
+    // 5. Detectar ferramentas de desenvolvedor e desabilitar console (tentativa)
+    setInterval(() => {
+      const before = new Date().getTime();
+      debugger;
+      const after = new Date().getTime();
+      if (after - before > 100) {
+        // Possível devtools aberto
+        console.clear();
+      }
+    }, 2000);
+    
+    // 6. Limpar console constantemente para dificultar inspeção
+    setInterval(() => {
+      console.clear();
+    }, 1000);
+    
+    // 7. Mensagem de aviso no console (legal)
+    console.log("%c⚠️ LORD BOT | CÓDIGO PROTEGIDO - PROIBIDA ENGENHARIA REVERSA", "color: #FF0000; font-size: 14px; font-weight: bold;");
+    console.log("%cQualquer tentativa de cópia, clonagem ou redistribuição será judicializada conforme Lei 9.610/98.", "color: #FF5555;");
+    
+    // 8. Bloquear tentativa de salvar página (Ctrl+S)
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        alert("❌ Salvar página está desabilitado por questões de segurança.");
+        return false;
+      }
+    });
+  })();
+  
+  // ========== SISTEMA DE RECIBOS COM FUNÇÃO DE APAGAR ==========
+  const ADMIN_SENHA = "LordAdmin2026";  // ALTERE PARA SUA SENHA
+  
+  let recibos = [];
+  
+  function carregarRecibos() {
+    const saved = localStorage.getItem("lordbot_recibos");
+    if(saved) {
+      recibos = JSON.parse(saved);
+      atualizarListaRecibos();
+    }
+  }
+  
+  function salvarRecibos() {
+    localStorage.setItem("lordbot_recibos", JSON.stringify(recibos));
+    atualizarListaRecibos();
+  }
+  
+  function atualizarListaRecibos() {
+    const container = document.getElementById("listaRecibos");
+    if(!container) return;
+    if(recibos.length === 0) {
+      container.innerHTML = "<p style='opacity:0.6;'>Nenhum recibo emitido ainda.</p>";
+      return;
+    }
+    let html = "";
+    recibos.slice().reverse().forEach(rec => {
+      html += `
+        <div class="recibo-item" id="recibo-${rec.id}">
+          <strong>${escapeHtml(rec.cliente)}</strong> | ${escapeHtml(rec.email)}<br>
+          Valor: ${escapeHtml(rec.valor)} | Data: ${rec.data}<br>
+          Telegram: ${escapeHtml(rec.telegram)}<br>
+          Protocolo: ${rec.protocolo || 'N/A'}<br>
+          <i class="fas fa-check-circle" style="color:#00FFAA;"></i> Pagamento confirmado manualmente
+          <div style="margin-top: 8px;">
+            <button onclick="verDetalhesRecibo('${rec.id}')" class="btn-pequeno"><i class="fas fa-eye"></i> Detalhes</button>
+            <button onclick="apagarRecibo('${rec.id}')" class="btn-pequeno btn-apagar"><i class="fas fa-trash-alt"></i> Apagar</button>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+  
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  function emitirRecibo() {
+    const nome = document.getElementById("clienteNome").value.trim();
+    const email = document.getElementById("clienteEmail").value.trim();
+    const telegram = document.getElementById("clienteTelegram").value.trim();
+    const valor = document.getElementById("valorPago").value.trim();
+    const idPag = document.getElementById("idPagamento").value.trim();
+    const obs = document.getElementById("obsRecibo").value.trim();
+    
+    if(!nome || !email || !telegram) {
+      alert("⚠️ Preencha nome, e-mail e Telegram do cliente.");
+      return;
+    }
+    
+    const recibo = {
+      id: "REC-" + Date.now() + "-" + Math.floor(Math.random() * 10000),
+      cliente: nome,
+      email: email,
+      telegram: telegram,
+      valor: valor || "R$25,00",
+      protocolo: idPag || "PIX-" + Date.now(),
+      observacoes: obs,
+      data: new Date().toLocaleString("pt-BR"),
+      tipo: "Assinatura LORD BOT - Mensal",
+      garantia: "7 dias para reembolso conforme CDC Art. 49"
+    };
+    
+    recibos.unshift(recibo); // adiciona no início
+    salvarRecibos();
+    
+    // Limpar campos
+    document.getElementById("clienteNome").value = "";
+    document.getElementById("clienteEmail").value = "";
+    document.getElementById("clienteTelegram").value = "";
+    document.getElementById("idPagamento").value = "";
+    document.getElementById("obsRecibo").value = "";
+    
+    alert(`✅ Recibo emitido com sucesso!\n\nCliente: ${nome}\nValor: ${recibo.valor}\nProtocolo: ${recibo.protocolo}\n\nO cliente tem direito a reembolso em 7 dias.`);
+  }
+  
+  function apagarRecibo(id) {
+    if(confirm("⚠️ TEM CERTEZA? Apagar este recibo é permanente e não poderá ser desfeito.")) {
+      recibos = recibos.filter(r => r.id !== id);
+      salvarRecibos();
+      alert("✅ Recibo apagado com sucesso!");
+    }
+  }
+  
+  function apagarTodosRecibos() {
+    if(confirm("🚨 ATENÇÃO! Isso apagará TODOS os recibos emitidos. Esta ação é irreversível. Continuar?")) {
+      recibos = [];
+      salvarRecibos();
+      alert("🗑️ Todos os recibos foram apagados permanentemente.");
+    }
+  }
+  
+  function verDetalhesRecibo(id) {
+    const rec = recibos.find(r => r.id === id);
+    if(rec) {
+      alert(`📄 DETALHES DO RECIBO\n\nCliente: ${rec.cliente}\nE-mail: ${rec.email}\nTelegram: ${rec.telegram}\nValor: ${rec.valor}\nData: ${rec.data}\nProtocolo: ${rec.protocolo}\nObservações: ${rec.observacoes || "Nenhuma"}\n\n✅ Pagamento confirmado via PIX - Assinatura LORD BOT Premium.\n🔒 Direito de arrependimento: 7 dias.`);
+    }
+  }
+  
+  function baixarRecibosJson() {
+    const dataStr = JSON.stringify(recibos, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `lordbot_recibos_${new Date().toISOString().slice(0,19)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  
+  function verificarAdmin() {
+    const senha = document.getElementById("adminPass").value;
+    if(senha === ADMIN_SENHA) {
+      document.getElementById("adminLoginArea").style.display = "none";
+      document.getElementById("adminContent").style.display = "block";
+      carregarRecibos();
+    } else {
+      alert("❌ Senha incorreta! Acesso negado.");
+    }
+  }
+  
+  // Modal logic
+  const modal = document.getElementById("adminModal");
+  const openBtn = document.getElementById("openAdminBtn");
+  const closeBtn = document.getElementById("closeModal");
+  
+  openBtn.onclick = (e) => {
+    e.preventDefault();
+    modal.classList.add("active");
+    document.getElementById("adminLoginArea").style.display = "block";
+    document.getElementById("adminContent").style.display = "none";
+    document.getElementById("adminPass").value = "";
+  };
+  
+  closeBtn.onclick = () => {
+    modal.classList.remove("active");
+  };
+  
+  window.onclick = (e) => {
+    if(e.target === modal) modal.classList.remove("active");
+  };
+  
+  // Bloquear também cópia através de seleção de texto nos cards
+  document.querySelectorAll('.bot-card, .legal-card, .price-box').forEach(el => {
+    el.addEventListener('copy', (e) => {
+      e.preventDefault();
+      return false;
+    });
+  });
+  
+  console.log("%c✅ LORD BOT | SISTEMA BLINDADO | RECIBOS COM OPÇÃO DE APAGAR", "color: #00FFAA; font-size: 12px;");
+</script>
+</body>
+</html>
